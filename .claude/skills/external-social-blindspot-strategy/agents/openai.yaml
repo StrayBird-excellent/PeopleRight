@@ -1,0 +1,4 @@
+interface:
+  display_name: "External Social Blindspot Strategy"
+  short_description: "Turn Reddit and Instagram signals into blindspot-aware strategy."
+  default_prompt: "Use $external-social-blindspot-strategy to analyze outside social data and produce blindspot-aware strategy."

@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>劳动智援 · 为每一位劳动者而战</title>
+<style>
+/* ============================================================
+   SOVIET PROPAGANDA STYLE — 劳动智援 PITCH DECK
+   ============================================================ */
+/* 使用系统原生字体，避免 file:// 跨域限制 */
+/* 标题类 → 宋体/楷体系列；正文类 → 微软雅黑/黑体系列 */
+
+:root {
+  --red: #CC0000;
+  --deep-red: #8B0000;
+  --darkest-red: #4A0000;
+  --gold: #D4A843;
+  --bright-gold: #FFD700;
+  --black: #1A1A1A;
+  --white: #F5F0E0;
+  --pure-white: #FFFFFF;
+  --gray: #2C2C2C;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Microsoft YaHei', 'PingFang SC', 'Noto Sans SC', '微软雅黑', sans-serif;
+  background: #000;
+  overflow: hidden;
+  height: 100vh;
+  width: 100vw;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ===== SLIDE CONTAINER ===== */
+.slides-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+}
+
+.slide {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 0.6s cubic-bezier(0.4,0,0.2,1), transform 0.6s cubic-bezier(0.4,0,0.2,1);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.slide.active {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: all;
+  z-index: 10;
+}
+
+/* ===== NAVIGATION ===== */
+.nav-controls {
+  position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%);
+  z-index: 999; display: flex; gap: 12px; align-items: center;
+}
+.nav-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,0.3); cursor: pointer; transition: all 0.3s;
+  border: 1px solid rgba(255,255,255,0.5);
+}
+.nav-dot.active { background: var(--bright-gold); border-color: var(--gold); width: 14px; height: 14px; box-shadow: 0 0 12px rgba(255,215,0,0.6); }
+.nav-arrow {
+  position: fixed; top: 50%; transform: translateY(-50%); z-index: 999;
+  width: 50px; height: 50px; border-radius: 50%;
+  background: rgba(0,0,0,0.4); border: 2px solid rgba(212,168,67,0.5);
+  color: var(--gold); font-size: 24px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.3s; line-height: 1; font-family: serif;
+}
+.nav-arrow:hover { background: rgba(139,0,0,0.7); border-color: var(--bright-gold); }
+.nav-arrow.left { left: 20px; }
+.nav-arrow.right { right: 20px; }
+.page-num {
+  position: fixed; top: 25px; right: 30px; z-index: 999;
+  font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: 14px;
+  color: rgba(255,255,255,0.5); letter-spacing: 3px;
+}
+.page-num span { color: var(--gold); font-size: 22px; font-weight: 900; }
+
+/* ===== SHARED ELEMENTS ===== */
+.slide-bg { position: absolute; inset: 0; z-index: 0; }
+.slide-content { position: relative; z-index: 2; width: 90%; max-width: 1100px; }
+
+/* Radial rays */
+.radial-rays {
+  position: absolute; inset: 0; z-index: 0;
+  background: conic-gradient(from 0deg,
+    transparent 0deg, rgba(212,168,67,0.03) 5deg, transparent 10deg,
+    transparent 20deg, rgba(212,168,67,0.03) 25deg, transparent 30deg,
+    transparent 40deg, rgba(212,168,67,0.03) 45deg, transparent 50deg,
+    transparent 60deg, rgba(212,168,67,0.03) 65deg, transparent 70deg,
+    transparent 80deg, rgba(212,168,67,0.03) 85deg, transparent 90deg,
+    transparent 100deg, rgba(212,168,67,0.03) 105deg, transparent 110deg,
+    transparent 120deg, rgba(212,168,67,0.03) 125deg, transparent 130deg,
+    transparent 140deg, rgba(212,168,67,0.03) 145deg, transparent 150deg,
+    transparent 160deg, rgba(212,168,67,0.03) 165deg, transparent 170deg,
+    transparent 180deg, rgba(212,168,67,0.03) 185deg, transparent 190deg,
+    transparent 200deg, rgba(212,168,67,0.03) 205deg, transparent 210deg,
+    transparent 220deg, rgba(212,168,67,0.03) 225deg, transparent 230deg,
+    transparent 240deg, rgba(212,168,67,0.03) 245deg, transparent 250deg,
+    transparent 260deg, rgba(212,168,67,0.03) 265deg, transparent 270deg,
+    transparent 280deg, rgba(212,168,67,0.03) 285deg, transparent 290deg,
+    transparent 300deg, rgba(212,168,67,0.03) 305deg, transparent 310deg,
+    transparent 320deg, rgba(212,168,67,0.03) 325deg, transparent 330deg,
+    transparent 340deg, rgba(212,168,67,0.03) 345deg, transparent 350deg
+  );
+  animation: ray-rotate 120s linear infinite;
+}
+@keyframes ray-rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+/* Golden star */
+.star-gold {
+  display: inline-block; width: 60px; height: 60px;
+  background: var(--gold);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 0 15px rgba(255,215,0,0.5));
+}
+.star-sm { width: 30px; height: 30px; }
+.star-lg { width: 100px; height: 100px; }
+
+/* Hammer and sickle inline SVG style */
+.hs-icon { opacity: 0.9; filter: drop-shadow(0 0 10px rgba(212,168,67,0.5)); }
+
+/* Red flag top bar */
+.flag-bar {
+  position: absolute; top: 0; left: 0; width: 100%; height: 8px;
+  background: linear-gradient(90deg, var(--darkest-red), var(--red), var(--deep-red), var(--red), var(--darkest-red));
+  z-index: 5;
+}
+
+/* Diagonal split */
+.diagonal-split {
+  position: absolute; inset: 0; z-index: 0; overflow: hidden;
+}
+.diagonal-split::after {
+  content: ''; position: absolute; top: -20%; right: -20%; width: 120%; height: 140%;
+  background: var(--black);
+  transform: rotate(-30deg);
+}
+.gold-stripe {
+  position: absolute; height: 4px; background: var(--gold); z-index: 3;
+  opacity: 0.7;
+}
+
+/* ===== SLIDE 1: COVER ===== */
+#slide1 { background: linear-gradient(135deg, var(--darkest-red) 0%, var(--red) 40%, var(--deep-red) 100%); }
+#slide1 .star-big {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 300px; height: 300px;
+  background: var(--gold);
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  opacity: 0.08; z-index: 0;
+}
+#slide1 .worker-silhouettes {
+  position: absolute; bottom: 0; left: 0; width: 100%; height: 35%;
+  z-index: 1;
+  background: linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 100%);
+}
+#slide1 .worker-silhouettes::before {
+  content: ''; position: absolute; bottom: 20px; left: 5%; width: 90%; height: 80%;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 200'%3E%3Cg fill='%23000000' opacity='0.7'%3E%3Ccircle cx='150' cy='80' r='25'/%3E%3Crect x='125' y='105' width='50' height='80'/%3E%3Ccircle cx='300' cy='70' r='28'/%3E%3Crect x='272' y='98' width='56' height='90'/%3E%3Ccircle cx='450' cy='85' r='24'/%3E%3Crect x='426' y='109' width='48' height='78'/%3E%3Ccircle cx='600' cy='75' r='26'/%3E%3Crect x='574' y='101' width='52' height='85'/%3E%3Ccircle cx='750' cy='82' r='27'/%3E%3Crect x='723' y='109' width='54' height='80'/%3E%3C/g%3E%3C/svg%3E") no-repeat center bottom;
+  background-size: contain;
+}
+#slide1 .cover-content {
+  text-align: center; z-index: 3; position: relative;
+}
+#slide1 .main-title {
+  font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: clamp(48px, 8vw, 96px);
+  font-weight: 900; color: var(--bright-gold); letter-spacing: 20px;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 60px rgba(212,168,67,0.3);
+  animation: title-glow 3s ease-in-out infinite alternate;
+}
+@keyframes title-glow {
+  from { text-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 40px rgba(212,168,67,0.2); }
+  to { text-shadow: 0 4px 20px rgba(0,0,0,0.5), 0 0 80px rgba(255,215,0,0.5); }
+}
+#slide1 .subtitle {
+  font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: clamp(18px, 2.5vw, 32px);
+  color: var(--white); letter-spacing: 8px; margin-top: 16px;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+#slide1 .slogan-banner {
+  margin-top: 30px; display: inline-block; padding: 16px 48px;
+  border: 3px solid var(--gold); position: relative;
+  background: rgba(139,0,0,0.6);
+}
+#slide1 .slogan-banner::before, #slide1 .slogan-banner::after {
+  content: '★'; position: absolute; top: -16px; font-size: 28px; color: var(--gold);
+}
+#slide1 .slogan-banner::before { left: 15px; }
+#slide1 .slogan-banner::after { right: 15px; }
+#slide1 .slogan-text {
+  font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: clamp(14px, 1.8vw, 22px);
+  color: var(--bright-gold); letter-spacing: 4px;
+}
+#slide1 .doc-label {
+  position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%);
+  z-index: 3; font-size: 12px; color: rgba(255,255,255,0.6); letter-spacing: 4px;
+}
+#slide1 .gold-line-top {
+  position: absolute; top: 12%; left: 10%; width: 80%; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  z-index: 3; opacity: 0.6;
+}
+
+/* ===== SLIDE 2: MANIFESTO ===== */
+#slide2 { background: linear-gradient(180deg, #1A0A0A 0%, var(--black) 50%, var(--darkest-red) 100%); }
+#slide2 .manifesto-left {
+  position: absolute; left: 0; top: 0; width: 55%; height: 100%;
+  background: linear-gradient(135deg, var(--deep-red) 0%, var(--red) 100%);
+  z-index: 0; clip-path: polygon(0 0, 85% 0, 100% 100%, 0% 100%);
+}
+#slide2 .manifesto-content { text-align: left; padding-left: 5%; z-index: 3; }
+#slide2 .manifesto-quote {
+  font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: clamp(20px, 3vw, 36px);
+  color: var(--bright-gold); font-weight: 700; line-height: 1.8;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+}
+#slide2 .manifesto-quote .big-line {
+  font-size: clamp(28px, 4vw, 48px); font-weight: 900; display: block; margin: 12px 0;
+}
+#slide2 .strike-number {
+  position: absolute; right: 8%; top: 50%; transform: translateY(-50%);
+  text-align: center; z-index: 3;
+}
+#slide2 .strike-number .num { font-size: clamp(60px, 10vw, 140px); font-weight: 900; color: var(--bright-gold); line-height: 1; }
+#slide2 .strike-number .num-label { font-size: clamp(14px, 1.8vw, 22px); color: var(--white); letter-spacing: 4px; }
+
+/* ===== SLIDE 3: PAIN POINTS ===== */
+#slide3 { background: var(--black); }
+#slide3 .pain-grid {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 30px; width: 80%; max-width: 1000px;
+  position: relative; z-index: 2;
+}
+#slide3 .pain-card {
+  background: linear-gradient(135deg, rgba(139,0,0,0.3), rgba(74,0,0,0.5));
+  border: 2px solid rgba(212,168,67,0.3); padding: 40px 30px; text-align: center;
+  position: relative; transition: all 0.3s;
+}
+#slide3 .pain-card:hover { border-color: var(--gold); transform: translateY(-4px); box-shadow: 0 10px 40px rgba(204,0,0,0.3); }
+#slide3 .pain-card .pain-num {
+  font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: 48px; font-weight: 900; color: var(--bright-gold);
+  display: block; line-height: 1.1;
+}
+#slide3 .pain-card .pain-desc { font-size: 15px; color: var(--white); margin-top: 12px; line-height: 1.6; }
+#slide3 .pain-footer {
+  position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%);
+  z-index: 2; text-align: center;
+}
+#slide3 .pain-footer-text {
+  font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: clamp(16px, 2vw, 24px);
+  color: var(--gold); letter-spacing: 4px;
+}
+#slide3 .diagonal-accent {
+  position: absolute; top: -10%; right: 60%; width: 6px; height: 120%;
+  background: var(--gold); opacity: 0.5; transform: rotate(25deg); z-index: 0;
+}
+
+/* ===== SLIDE 4: SOLUTION ===== */
+#slide4 { background: linear-gradient(135deg, var(--deep-red) 0%, #5D0000 50%, var(--red) 100%); }
+#slide4 .solution-center { text-align: center; position: relative; z-index: 2; }
+#slide4 .solution-badge {
+  display: inline-block; padding: 12px 40px; border: 3px solid var(--gold);
+  margin-bottom: 30px; background: rgba(0,0,0,0.3);
+}
+#slide4 .solution-badge span {
+  font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: clamp(16px, 2vw, 24px);
+  color: var(--bright-gold); letter-spacing: 8px; font-weight: 900;
+}
+#slide4 .solution-main-title {
+  font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: clamp(36px, 5vw, 64px);
+  font-weight: 900; color: var(--pure-white); letter-spacing: 6px;
+  line-height: 1.4;
+}
+#slide4 .solution-dual {
+  display: flex; gap: 40px; margin-top: 50px; justify-content: center;
+}
+#slide4 .solution-card {
+  background: rgba(0,0,0,0.4); border: 2px solid rgba(212,168,67,0.4);
+  padding: 30px 24px; text-align: center; width: 280px;
+  backdrop-filter: blur(4px);
+}
+#slide4 .solution-card .sc-icon { font-size: 48px; margin-bottom: 12px; }
+#slide4 .solution-card .sc-title { font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: 22px; color: var(--bright-gold); font-weight: 700; }
+#slide4 .solution-card .sc-desc { font-size: 14px; color: var(--white); margin-top: 10px; line-height: 1.6; }
+#slide4 .radial-center { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); width: 500px; height: 500px; border-radius: 50%; background: radial-gradient(circle, rgba(255,215,0,0.08) 0%, transparent 70%); z-index: 0; }
+
+/* ===== SLIDE 5: WEAPONS ===== */
+#slide5 { background: var(--black); }
+#slide5 .weapons-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  width: 85%; max-width: 1100px; position: relative; z-index: 2;
+}
+#slide5 .weapon-item {
+  background: linear-gradient(135deg, rgba(204,0,0,0.15), rgba(74,0,0,0.3));
+  border: 1px solid rgba(212,168,67,0.2); padding: 28px 20px; text-align: center;
+  position: relative; overflow: hidden; transition: all 0.3s;
+}
+#slide5 .weapon-item:hover {
+  border-color: var(--gold); background: linear-gradient(135deg, rgba(204,0,0,0.3), rgba(139,0,0,0.4));
+  transform: translateY(-4px); box-shadow: 0 8px 30px rgba(204,0,0,0.3);
+}
+#slide5 .weapon-item .w-num {
+  position: absolute; top: 8px; left: 12px; font-size: 32px; font-weight: 900; color: rgba(212,168,67,0.3); font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif;
+}
+#slide5 .weapon-item .w-icon { font-size: 36px; margin-bottom: 10px; }
+#slide5 .weapon-item .w-title { font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: 18px; font-weight: 700; color: var(--bright-gold); }
+#slide5 .weapon-item .w-desc { font-size: 12px; color: var(--white); margin-top: 8px; line-height: 1.5; }
+#slide5 .weapon-item .w-corner {
+  position: absolute; top: 0; right: 0; width: 20px; height: 20px;
+  background: linear-gradient(135deg, transparent 50%, var(--gold) 50%);
+  opacity: 0.5;
+}
+#slide5 .free-banner {
+  position: absolute; bottom: 8%; left: 50%; transform: translateX(-50%); z-index: 3;
+  padding: 14px 40px; background: var(--red); border: 2px solid var(--gold); text-align: center;
+}
+#slide5 .free-banner span { font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: 18px; color: var(--bright-gold); letter-spacing: 4px; font-weight: 900; }
+
+/* ===== SLIDE 6: AI COURT ===== */
+#slide6 { background: linear-gradient(135deg, var(--darkest-red), var(--black)); }
+#slide6 .court-diagram {
+  display: flex; align-items: center; gap: 40px; position: relative; z-index: 2;
+}
+#slide6 .court-side {
+  text-align: center; background: rgba(0,0,0,0.5); border: 2px solid rgba(212,168,67,0.4);
+  padding: 30px 24px; width: 240px;
+}
+#slide6 .court-side .cs-role { font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: 20px; color: var(--bright-gold); font-weight: 700; }
+#slide6 .court-side .cs-desc { font-size: 13px; color: var(--white); margin-top: 10px; line-height: 1.6; }
+#slide6 .court-vs { font-size: 48px; color: var(--gold); font-weight: 900; text-shadow: 0 0 20px rgba(255,215,0,0.4); animation: pulse-vs 2s ease-in-out infinite; }
+@keyframes pulse-vs { 0%,100% { opacity:0.6; transform:scale(1); } 50% { opacity:1; transform:scale(1.15); } }
+#slide6 .court-arrow { text-align: center; margin: 20px 0; }
+#slide6 .court-arrow span { font-size: 28px; color: var(--gold); }
+#slide6 .court-result {
+  text-align: center; background: rgba(212,168,67,0.1); border: 2px solid var(--gold);
+  padding: 20px 30px; width: 300px; margin: 20px auto 0;
+}
+#slide6 .court-result .cr-title { font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: 22px; color: var(--bright-gold); }
+#slide6 .crossed-lines {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  z-index: 0; width: 400px; height: 400px;
+}
+.crossed-lines::before, .crossed-lines::after {
+  content: ''; position: absolute; background: rgba(212,168,67,0.05);
+}
+.crossed-lines::before { width: 100%; height: 1px; top: 50%; }
+.crossed-lines::after { width: 1px; height: 100%; left: 50%; }
+
+/* ===== SLIDE 7: B-END ===== */
+#slide7 { background: var(--black); }
+#slide7 .b-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  width: 85%; max-width: 1100px; position: relative; z-index: 2;
+}
+#slide7 .b-module {
+  background: linear-gradient(135deg, rgba(139,0,0,0.2), rgba(74,0,0,0.4));
+  border: 1px solid rgba(212,168,67,0.2); padding: 24px 20px; text-align: center;
+  position: relative; transition: all 0.3s;
+}
+#slide7 .b-module:hover { border-color: var(--gold); }
+#slide7 .b-module .bm-icon { font-size: 32px; margin-bottom: 10px; }
+#slide7 .b-module .bm-title { font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: 17px; color: var(--bright-gold); font-weight: 700; }
+#slide7 .b-module .bm-desc { font-size: 12px; color: var(--white); margin-top: 8px; line-height: 1.5; }
+#slide7 .pricing-strip {
+  position: absolute; bottom: 8%; left: 50%; transform: translateX(-50%); z-index: 3;
+  display: flex; gap: 30px;
+}
+#slide7 .pricing-item {
+  padding: 10px 28px; border: 1px solid var(--gold); text-align: center;
+  background: rgba(0,0,0,0.5);
+}
+#slide7 .pricing-item .pi-price { font-size: 24px; font-weight: 900; color: var(--bright-gold); font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; }
+#slide7 .pricing-item .pi-name { font-size: 11px; color: var(--white); margin-top: 4px; }
+
+/* ===== SLIDE 8: BUSINESS MODEL ===== */
+#slide8 { background: linear-gradient(180deg, var(--deep-red), var(--black) 70%); }
+#slide8 .flywheel {
+  display: flex; flex-direction: column; align-items: center; gap: 16px;
+  position: relative; z-index: 2; width: 80%; max-width: 700px;
+}
+#slide8 .fw-step {
+  width: 100%; padding: 20px 30px; text-align: center;
+  background: linear-gradient(90deg, rgba(204,0,0,0.3), rgba(139,0,0,0.5));
+  border: 1px solid rgba(212,168,67,0.3); position: relative;
+  font-size: 16px; color: var(--white); transition: all 0.3s;
+}
+#slide8 .fw-step:hover { border-color: var(--gold); transform: scale(1.03); }
+#slide8 .fw-step .fws-num {
+  position: absolute; left: -20px; top: 50%; transform: translateY(-50%);
+  width: 40px; height: 40px; border-radius: 50%; background: var(--red);
+  border: 2px solid var(--gold); display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 18px; color: var(--bright-gold); font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif;
+}
+#slide8 .fw-arrow {
+  font-size: 28px; color: var(--gold); animation: bounce-arrow 2s ease-in-out infinite;
+}
+@keyframes bounce-arrow { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+#slide8 .fw-conclusion {
+  margin-top: 20px; text-align: center; padding: 20px 40px;
+  border: 3px solid var(--gold); background: rgba(139,0,0,0.5);
+}
+#slide8 .fw-conclusion span { font-size: 18px; color: var(--bright-gold); font-weight: 700; letter-spacing: 3px; }
+
+/* ===== SLIDE 9: MARKET ===== */
+#slide9 { background: linear-gradient(135deg, var(--black), var(--darkest-red)); }
+#slide9 .market-map {
+  position: absolute; inset: 0; z-index: 0; opacity: 0.07;
+  background: radial-gradient(ellipse at 35% 45%, var(--gold) 0%, transparent 50%),
+              radial-gradient(ellipse at 60% 30%, var(--gold) 0%, transparent 30%),
+              radial-gradient(ellipse at 50% 60%, var(--gold) 0%, transparent 40%);
+}
+#slide9 .market-data { position: relative; z-index: 2; display: flex; gap: 40px; justify-content: center; flex-wrap: wrap; }
+#slide9 .market-stat {
+  text-align: center; padding: 30px; border: 2px solid rgba(212,168,67,0.3);
+  background: rgba(0,0,0,0.4); width: 220px;
+}
+#slide9 .market-stat .ms-num { font-size: clamp(28px, 4vw, 48px); font-weight: 900; color: var(--bright-gold); font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; }
+#slide9 .market-stat .ms-label { font-size: 14px; color: var(--white); margin-top: 10px; line-height: 1.5; }
+
+/* ===== SLIDE 10: ROADMAP ===== */
+#slide10 { background: var(--black); }
+#slide10 .timeline {
+  display: flex; gap: 0; position: relative; z-index: 2; width: 90%; max-width: 1100px;
+}
+#slide10 .tl-phase {
+  flex: 1; text-align: center; position: relative; padding: 20px 10px;
+  border-top: 4px solid rgba(212,168,67,0.3); transition: all 0.3s;
+}
+#slide10 .tl-phase:hover { border-top-color: var(--gold); }
+#slide10 .tl-phase .tl-dot {
+  width: 16px; height: 16px; border-radius: 50%; background: var(--gold);
+  position: absolute; top: -10px; left: 50%; transform: translateX(-50%);
+  border: 2px solid var(--black);
+}
+#slide10 .tl-phase .tl-time { font-size: 13px; color: var(--gold); letter-spacing: 2px; margin-bottom: 8px; }
+#slide10 .tl-phase .tl-flag { font-size: 28px; margin-bottom: 8px; }
+#slide10 .tl-phase .tl-title { font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: 18px; color: var(--bright-gold); font-weight: 700; }
+#slide10 .tl-phase .tl-desc { font-size: 12px; color: var(--white); margin-top: 10px; line-height: 1.6; }
+
+/* ===== SLIDE 11: FUNDING ===== */
+#slide11 { background: linear-gradient(135deg, var(--deep-red) 0%, var(--red) 100%); }
+#slide11 .funding-center { text-align: center; position: relative; z-index: 2; }
+#slide11 .funding-big-num {
+  font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: clamp(56px, 9vw, 120px);
+  font-weight: 900; color: var(--bright-gold); line-height: 1;
+  text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+}
+#slide11 .funding-big-num .yen { font-size: 0.6em; }
+#slide11 .funding-sub { font-size: clamp(14px, 2vw, 22px); color: var(--white); letter-spacing: 4px; margin-top: 8px; }
+#slide11 .funding-split {
+  display: flex; gap: 20px; margin-top: 40px; justify-content: center;
+}
+#slide11 .funding-bar-item { text-align: center; }
+#slide11 .funding-bar-item .fb-bar {
+  width: 80px; margin: 0 auto 10px; position: relative;
+}
+#slide11 .funding-bar-item .fb-fill {
+  background: var(--gold); margin: 0 auto;
+}
+#slide11 .funding-bar-item .fb-pct { font-size: 28px; font-weight: 900; color: var(--bright-gold); font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; }
+#slide11 .funding-bar-item .fb-label { font-size: 13px; color: var(--white); margin-top: 4px; }
+#slide11 .funding-bar-item .fb-amount { font-size: 12px; color: rgba(255,255,255,0.7); margin-top: 4px; }
+#slide11 .valuation-strip {
+  margin-top: 30px; padding: 14px 30px; background: rgba(0,0,0,0.4);
+  border: 1px solid rgba(212,168,67,0.3); display: inline-block;
+}
+#slide11 .valuation-strip span { font-size: 14px; color: var(--white); letter-spacing: 2px; }
+
+/* ===== SLIDE 12: CTA ===== */
+#slide12 { background: linear-gradient(180deg, var(--darkest-red) 0%, var(--red) 40%, var(--deep-red) 100%); }
+#slide12 .cta-content { text-align: center; position: relative; z-index: 2; }
+#slide12 .cta-big-title {
+  font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: clamp(40px, 7vw, 80px);
+  font-weight: 900; color: var(--bright-gold); letter-spacing: 10px;
+}
+#slide12 .cta-sub {
+  font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: clamp(16px, 2vw, 26px);
+  color: var(--white); margin-top: 16px; letter-spacing: 4px;
+}
+#slide12 .cta-contact {
+  margin-top: 40px; padding: 30px 50px; border: 2px solid var(--gold);
+  background: rgba(0,0,0,0.3); display: inline-block; text-align: left;
+}
+#slide12 .cta-contact .cc-row { font-size: 14px; color: var(--white); margin: 8px 0; letter-spacing: 1px; }
+#slide12 .cta-contact .cc-row strong { color: var(--bright-gold); }
+#slide12 .cta-final-slogan {
+  margin-top: 30px; font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: clamp(20px, 3vw, 36px);
+  color: var(--bright-gold); letter-spacing: 6px; font-weight: 900;
+}
+#slide12 .cta-copyright { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); font-size: 11px; color: rgba(255,255,255,0.4); }
+#slide12 .star-float {
+  position: absolute; opacity: 0.06; animation: float-star 8s ease-in-out infinite;
+}
+@keyframes float-star { 0%,100% { transform:translateY(0) rotate(0deg); } 50% { transform:translateY(-30px) rotate(20deg); } }
+
+/* ===== SECTION HEADERS ===== */
+.section-header {
+  position: absolute; top: 40px; left: 50%; transform: translateX(-50%); z-index: 3;
+  text-align: center;
+}
+.section-header .sh-tag {
+  display: inline-block; padding: 6px 24px; background: rgba(212,168,67,0.15);
+  border: 1px solid rgba(212,168,67,0.4); font-size: 12px; color: var(--gold);
+  letter-spacing: 6px; margin-bottom: 12px;
+}
+.section-header .sh-title {
+  font-family: 'SimSun', 'STSong', 'Songti SC', 'Noto Serif SC', '宋体', serif; font-size: clamp(24px, 3vw, 40px);
+  font-weight: 900; color: var(--gold); letter-spacing: 6px;
+}
+
+/* ===== DECORATIVE ELEMENTS ===== */
+.corner-bracket {
+  position: absolute; width: 30px; height: 30px; border-color: var(--gold); border-style: solid; z-index: 3; opacity: 0.6;
+}
+.corner-bracket.tl { top: 20px; left: 20px; border-width: 2px 0 0 2px; }
+.corner-bracket.tr { top: 20px; right: 20px; border-width: 2px 2px 0 0; }
+.corner-bracket.bl { bottom: 20px; left: 20px; border-width: 0 0 2px 2px; }
+.corner-bracket.br { bottom: 20px; right: 20px; border-width: 0 2px 2px 0; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  #slide3 .pain-grid { grid-template-columns: 1fr; gap: 15px; }
+  #slide5 .weapons-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #slide7 .b-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  #slide10 .timeline { flex-wrap: wrap; }
+  #slide10 .tl-phase { flex: 0 0 50%; }
+  #slide6 .court-diagram { flex-direction: column; gap: 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="slides-container" id="slidesContainer">
+
+  <!-- ==================== SLIDE 1: COVER ==================== -->
+  <div class="slide active" id="slide1">
+    <div class="radial-rays"></div>
+    <div class="flag-bar"></div>
+    <div class="star-big"></div>
+    <div class="gold-line-top"></div>
+    <div class="worker-silhouettes"></div>
+    <div class="corner-bracket tl"></div>
+    <div class="corner-bracket tr"></div>
+    <div class="corner-bracket bl"></div>
+    <div class="corner-bracket br"></div>
+    <div class="slide-content cover-content">
+      <div style="margin-bottom:20px;">
+        <svg width="80" height="80" viewBox="0 0 100 100" class="hs-icon">
+          <path d="M50 5 L58 35 L90 35 L63 55 L73 88 L50 68 L27 88 L37 55 L10 35 L42 35 Z" fill="#D4A843" opacity="0.8"/>
+          <circle cx="50" cy="45" r="12" fill="none" stroke="#FFD700" stroke-width="1.5" opacity="0.6"/>
+          <path d="M45 15 L55 25 M40 30 L60 30" stroke="#FFD700" stroke-width="1.5" fill="none" opacity="0.4"/>
+        </svg>
+      </div>
+      <h1 class="main-title">劳动智援</h1>
+      <p class="subtitle">为每一位劳动者而战</p>
+      <div class="slogan-banner">
+        <span class="slogan-text">让每一次维权，有据可依</span>
+      </div>
+    </div>
+    <div class="doc-label">机密文件 · 天使轮融资 · 2026年6月</div>
+  </div>
+
+  <!-- ==================== SLIDE 2: MANIFESTO ==================== -->
+  <div class="slide" id="slide2">
+    <div class="flag-bar"></div>
+    <div class="manifesto-left"></div>
+    <div class="corner-bracket tl"></div>
+    <div class="corner-bracket bl"></div>
+    <div class="slide-content manifesto-content">
+      <div class="manifesto-quote">
+        <span class="big-line">「从来就没有什么救世主，</span>
+        <span class="big-line">也不靠神仙皇帝。</span>
+        <span class="big-line">要创造劳动者的幸福，</span>
+        <span class="big-line">全靠我们自己。」</span>
+      </div>
+      <p style="color:var(--white);margin-top:30px;font-size:15px;letter-spacing:2px;opacity:0.8;">
+        每年300万劳动争议中，90%的劳动者孤身作战。
+      </p>
+      <p style="color:var(--bright-gold);font-size:18px;font-weight:700;letter-spacing:4px;margin-top:8px;">
+        谁来为他们说话？
+      </p>
+    </div>
+    <div class="strike-number">
+      <div class="num">90<small style="font-size:0.4em;">%</small></div>
+      <div class="num-label">劳动者<br>无律师代理</div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 3: PAIN POINTS ==================== -->
+  <div class="slide" id="slide3">
+    <div class="radial-rays"></div>
+    <div class="flag-bar"></div>
+    <div class="diagonal-accent"></div>
+    <div class="section-header">
+      <div class="sh-tag">劳动争议之殇</div>
+      <div class="sh-title">信息不对称，是最隐蔽的剥削</div>
+    </div>
+    <div class="slide-content" style="margin-top:80px;">
+      <div class="pain-grid">
+        <div class="pain-card">
+          <span class="pain-num">&yen;3,000-15,000</span>
+          <p class="pain-desc">请一个律师的最低成本<br>相当于劳动者 2-3 个月工资</p>
+        </div>
+        <div class="pain-card">
+          <span class="pain-num">90%+</span>
+          <p class="pain-desc">的劳动者在仲裁庭上<br>孤军奋战，无律师陪伴</p>
+        </div>
+        <div class="pain-card">
+          <span class="pain-num">45-60天</span>
+          <p class="pain-desc">从立案到裁决的漫长等待<br>材料反复补正，身心俱疲</p>
+        </div>
+        <div class="pain-card">
+          <span class="pain-num">70%</span>
+          <p class="pain-desc">的劳动者因「不知道该赔多少」<br>而接受不公的和解方案</p>
+        </div>
+      </div>
+    </div>
+    <div class="pain-footer">
+      <p class="pain-footer-text">他们不是不想维权 —— 是维不起权。</p>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 4: SOLUTION ==================== -->
+  <div class="slide" id="slide4">
+    <div class="radial-rays"></div>
+    <div class="radial-center"></div>
+    <div class="flag-bar"></div>
+    <div class="corner-bracket tl"></div>
+    <div class="corner-bracket br"></div>
+    <div class="slide-content solution-center">
+      <div class="solution-badge">
+        <span>★ 我们就是答案 ★</span>
+      </div>
+      <h2 class="solution-main-title">
+        劳动智援<br>
+        <span style="font-size:0.6em;color:var(--gold);letter-spacing:4px;">劳动者的AI律师 &nbsp;|&nbsp; 企业的劳资风控官</span>
+      </h2>
+      <div class="solution-dual">
+        <div class="solution-card">
+          <div class="sc-icon">🛡️</div>
+          <div class="sc-title">C端 · 永久免费</div>
+          <div class="sc-desc">AI案件评估 · 文书生成<br>流程导航 · AI模拟法庭<br>用AI武装每一位劳动者<br><strong style="color:#FFD700;">维权成本降为零</strong></div>
+        </div>
+        <div class="solution-card">
+          <div class="sc-icon">⚖️</div>
+          <div class="sc-title">B端 · 付费SaaS</div>
+          <div class="sc-desc">合规体检 · 风险预警<br>纠纷干预 · 模拟仲裁<br>为企业装上合规的红绿灯<br><strong style="color:#FFD700;">从源头减少纠纷发生</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 5: WEAPONS ==================== -->
+  <div class="slide" id="slide5">
+    <div class="radial-rays"></div>
+    <div class="flag-bar"></div>
+    <div class="section-header">
+      <div class="sh-tag">劳动者的六大武器</div>
+      <div class="sh-title">全部免费 · 永久免费</div>
+    </div>
+    <div class="slide-content" style="margin-top:70px;">
+      <div class="weapons-grid">
+        <div class="weapon-item">
+          <div class="w-num">①</div><div class="w-corner"></div>
+          <div class="w-icon">⚡</div>
+          <div class="w-title">智能案件评估</div>
+          <div class="w-desc">数秒输出胜率、赔偿、风险<br>你的第一份法律意见书</div>
+        </div>
+        <div class="weapon-item">
+          <div class="w-num">②</div><div class="w-corner"></div>
+          <div class="w-icon">📄</div>
+          <div class="w-title">文书一键生成</div>
+          <div class="w-desc">仲裁申请书+证据清单<br>一键生成，即刻下载</div>
+        </div>
+        <div class="weapon-item">
+          <div class="w-num">③</div><div class="w-corner"></div>
+          <div class="w-icon">🗺️</div>
+          <div class="w-title">流程导航</div>
+          <div class="w-desc">从立案到执行的每一步<br>都不让你迷路</div>
+        </div>
+        <div class="weapon-item">
+          <div class="w-num">④</div><div class="w-corner"></div>
+          <div class="w-icon">⚔️</div>
+          <div class="w-title">AI模拟法庭</div>
+          <div class="w-desc">三方AI律师实况对抗<br>提前预判对方所有招数</div>
+        </div>
+        <div class="weapon-item">
+          <div class="w-num">⑤</div><div class="w-corner"></div>
+          <div class="w-icon">🔍</div>
+          <div class="w-title">证据智能解析</div>
+          <div class="w-desc">上传合同/工资条/聊天记录<br>AI自动构建证据链</div>
+        </div>
+        <div class="weapon-item">
+          <div class="w-num">⑥</div><div class="w-corner"></div>
+          <div class="w-icon">🔗</div>
+          <div class="w-title">平台一键跳转</div>
+          <div class="w-desc">直达全国各省市<br>仲裁委在线申请系统</div>
+        </div>
+      </div>
+    </div>
+    <div class="free-banner">
+      <span>★ 这是劳动者的权利，不是商品 ★</span>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 6: AI COURT ==================== -->
+  <div class="slide" id="slide6">
+    <div class="radial-rays"></div>
+    <div class="flag-bar"></div>
+    <div class="crossed-lines"></div>
+    <div class="section-header">
+      <div class="sh-tag">独家武器</div>
+      <div class="sh-title">行业唯一的 AI 模拟法庭对抗系统</div>
+    </div>
+    <div class="slide-content" style="margin-top:60px;">
+      <div class="court-diagram" style="justify-content:center;">
+        <div class="court-side">
+          <div class="cs-role">👤 劳动者<br>AI律师</div>
+          <div class="cs-desc">制定策略 · 引用法条<br>回应抗辩 · 构建证据链</div>
+        </div>
+        <div class="court-vs">⚡</div>
+        <div class="court-side">
+          <div class="cs-role">👤 企业方<br>AI律师</div>
+          <div class="cs-desc">提出答辩 · 质疑证据<br>时效抗辩 · 减轻责任</div>
+        </div>
+      </div>
+      <div class="court-arrow"><span>↓ 双方辩论记录 ↓</span></div>
+      <div class="court-result">
+        <div class="cr-title">⚖️ AI 仲裁员（中立裁判）</div>
+        <p style="color:var(--white);font-size:13px;margin-top:8px;">归纳争议焦点 · 审查双方证据 · 出具正式裁决书</p>
+      </div>
+      <p style="text-align:center;color:var(--gold);font-size:15px;margin-top:16px;letter-spacing:2px;">
+        在真正的仲裁庭上，不打无准备之仗
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 7: B-END ==================== -->
+  <div class="slide" id="slide7">
+    <div class="radial-rays"></div>
+    <div class="flag-bar"></div>
+    <div class="section-header">
+      <div class="sh-tag">企业端的红绿灯系统</div>
+      <div class="sh-title">从「事后补救」到「事前预防」</div>
+    </div>
+    <div class="slide-content" style="margin-top:70px;">
+      <div class="b-grid">
+        <div class="b-module"><div class="bm-icon">🩺</div><div class="bm-title">劳资合规AI体检</div><div class="bm-desc">制度漏洞一扫即知<br>自动输出整改建议</div></div>
+        <div class="b-module"><div class="bm-icon">🚨</div><div class="bm-title">用工风险实时预警</div><div class="bm-desc">调岗降薪·超时加班<br>第一时间报警</div></div>
+        <div class="b-module"><div class="bm-icon">🤝</div><div class="bm-title">纠纷早期干预</div><div class="bm-desc">在矛盾升级为仲裁前<br>智能提供和解方案</div></div>
+        <div class="b-module"><div class="bm-icon">⚖️</div><div class="bm-title">AI模拟仲裁预判</div><div class="bm-desc">先打一场模拟战<br>再决定是战是和</div></div>
+        <div class="b-module"><div class="bm-icon">📡</div><div class="bm-title">法规动态追踪</div><div class="bm-desc">各地裁判口径变化<br>定向推送</div></div>
+        <div class="b-module"><div class="bm-icon">📚</div><div class="bm-title">专属劳资知识库</div><div class="bm-desc">法务离职经验不流失<br>支持自然语言检索</div></div>
+      </div>
+    </div>
+    <div class="pricing-strip">
+      <div class="pricing-item"><div class="pi-price">&yen;9,800</div><div class="pi-name">基础版/年</div></div>
+      <div class="pricing-item"><div class="pi-price">&yen;29,800</div><div class="pi-name">专业版/年</div></div>
+      <div class="pricing-item"><div class="pi-price">&yen;68,000</div><div class="pi-name">企业版/年</div></div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 8: BUSINESS MODEL ==================== -->
+  <div class="slide" id="slide8">
+    <div class="radial-rays"></div>
+    <div class="flag-bar"></div>
+    <div class="section-header">
+      <div class="sh-tag">商业逻辑</div>
+      <div class="sh-title">谁为劳动者的权益买单？</div>
+    </div>
+    <div class="slide-content" style="margin-top:50px;display:flex;flex-direction:column;align-items:center;">
+      <div class="flywheel">
+        <div class="fw-step"><span class="fws-num">1</span>劳动者免费使用 → 海量案件数据沉淀</div>
+        <div class="fw-arrow">↓</div>
+        <div class="fw-step"><span class="fws-num">2</span>数据反哺AI模型 → 评估准确率持续提升</div>
+        <div class="fw-arrow">↓</div>
+        <div class="fw-step"><span class="fws-num">3</span>高准确率 → 更多劳动者 → 品牌公信力确立</div>
+        <div class="fw-arrow">↓</div>
+        <div class="fw-step"><span class="fws-num">4</span>品牌影响力 → 企业主动购买合规服务（惧怕被诉）</div>
+        <div class="fw-arrow">↓</div>
+        <div class="fw-step"><span class="fws-num">5</span>企业付费 → 支撑劳动者端永久免费 + 持续进化</div>
+      </div>
+      <div class="fw-conclusion">
+        <span>让企业花钱买合规，让劳动者永远免费维权</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 9: MARKET ==================== -->
+  <div class="slide" id="slide9">
+    <div class="market-map"></div>
+    <div class="radial-rays"></div>
+    <div class="flag-bar"></div>
+    <div class="section-header">
+      <div class="sh-tag">市场版图</div>
+      <div class="sh-title">3,000 亿劳动争议法律服务市场</div>
+    </div>
+    <div class="slide-content" style="margin-top:70px;">
+      <div class="market-data">
+        <div class="market-stat">
+          <div class="ms-num">3,000亿<small style="font-size:0.4em;">/年</small></div>
+          <div class="ms-label">中国劳动争议<br>法律服务总市场</div>
+        </div>
+        <div class="market-stat">
+          <div class="ms-num">500亿<small style="font-size:0.4em;">/年</small></div>
+          <div class="ms-label">企业劳资合规<br>SaaS可服务市场</div>
+        </div>
+        <div class="market-stat">
+          <div class="ms-num">300万+<small style="font-size:0.4em;">件</small></div>
+          <div class="ms-label">全国每年<br>劳动争议仲裁案件</div>
+        </div>
+        <div class="market-stat">
+          <div class="ms-num">5,200万<small style="font-size:0.4em;">家</small></div>
+          <div class="ms-label">全国中小企业<br>目标客户池</div>
+        </div>
+      </div>
+      <p style="text-align:center;color:var(--gold);margin-top:30px;font-size:15px;letter-spacing:3px;">
+        首年目标：200家付费企业 → &yen;400万营收 &nbsp;|&nbsp; 第3年：5,000家 → &yen;1.2亿营收
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 10: ROADMAP ==================== -->
+  <div class="slide" id="slide10">
+    <div class="radial-rays"></div>
+    <div class="flag-bar"></div>
+    <div class="section-header">
+      <div class="sh-tag">行军路线</div>
+      <div class="sh-title">四阶段 · 三十六个月</div>
+    </div>
+    <div class="slide-content" style="margin-top:70px;">
+      <div class="timeline">
+        <div class="tl-phase">
+          <div class="tl-dot"></div>
+          <div class="tl-flag">🚩</div>
+          <div class="tl-time">0-6 个月</div>
+          <div class="tl-title">产品验证期</div>
+          <div class="tl-desc">5,000 种子用户<br>评估准确率 > 85%</div>
+        </div>
+        <div class="tl-phase">
+          <div class="tl-dot"></div>
+          <div class="tl-flag">🚩</div>
+          <div class="tl-time">6-12 个月</div>
+          <div class="tl-title">B端商业化启动</div>
+          <div class="tl-desc">50 家付费企业<br>续约率 > 75%</div>
+        </div>
+        <div class="tl-phase">
+          <div class="tl-dot"></div>
+          <div class="tl-flag">🚩</div>
+          <div class="tl-time">12-24 个月</div>
+          <div class="tl-title">规模化增长</div>
+          <div class="tl-desc">1,000+ 付费企业<br>100 万 C 端用户</div>
+        </div>
+        <div class="tl-phase">
+          <div class="tl-dot"></div>
+          <div class="tl-flag">🚩</div>
+          <div class="tl-time">24-36 个月</div>
+          <div class="tl-title">生态构建</div>
+          <div class="tl-desc">5,000+ 付费企业<br>行业标准制定者</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 11: FUNDING ==================== -->
+  <div class="slide" id="slide11">
+    <div class="radial-rays"></div>
+    <div class="flag-bar"></div>
+    <div class="corner-bracket tl"></div>
+    <div class="corner-bracket br"></div>
+    <div class="slide-content funding-center">
+      <div class="section-header" style="position:relative;top:0;left:0;transform:none;">
+        <div class="sh-tag">天使轮融资</div>
+      </div>
+      <div class="funding-big-num"><span class="yen">&yen;</span>500万</div>
+      <p class="funding-sub">我们需要弹药，来打这场硬仗</p>
+      <div class="funding-split">
+        <div class="funding-bar-item">
+          <div class="fb-pct">40<small>%</small></div>
+          <div class="fb-label">🛠️ 技术研发</div>
+          <div class="fb-amount">&yen;200万</div>
+        </div>
+        <div class="funding-bar-item">
+          <div class="fb-pct">30<small>%</small></div>
+          <div class="fb-label">📢 市场拓展</div>
+          <div class="fb-amount">&yen;150万</div>
+        </div>
+        <div class="funding-bar-item">
+          <div class="fb-pct">15<small>%</small></div>
+          <div class="fb-label">⚖️ 法律团队</div>
+          <div class="fb-amount">&yen;75万</div>
+        </div>
+        <div class="funding-bar-item">
+          <div class="fb-pct">15<small>%</small></div>
+          <div class="fb-label">💰 运营储备</div>
+          <div class="fb-amount">&yen;75万</div>
+        </div>
+      </div>
+      <div class="valuation-strip">
+        <span>投前估值：&yen;3,333万 - 5,000万 &nbsp;|&nbsp; 拟出让：10% - 15% &nbsp;|&nbsp; 资金使用周期：18个月</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SLIDE 12: CTA ==================== -->
+  <div class="slide" id="slide12">
+    <div class="radial-rays"></div>
+    <div class="flag-bar"></div>
+    <div class="star-float" style="top:10%;left:10%;">
+      <svg width="200" height="200" viewBox="0 0 100 100"><polygon points="50,5 61,35 98,35 68,57 79,91 50,70 21,91 32,57 2,35 39,35" fill="#FFD700"/></svg>
+    </div>
+    <div class="star-float" style="top:60%;right:10%;animation-delay:4s;">
+      <svg width="150" height="150" viewBox="0 0 100 100"><polygon points="50,5 61,35 98,35 68,57 79,91 50,70 21,91 32,57 2,35 39,35" fill="#FFD700"/></svg>
+    </div>
+    <div class="slide-content cta-content">
+      <h2 class="cta-big-title">加入这场战斗</h2>
+      <p class="cta-sub">不是每一个英雄都穿披风 —— 有些英雄写代码，有些英雄投资本。</p>
+      <div class="cta-contact">
+        <div class="cc-row"><strong>创始人：</strong>[请填写姓名]</div>
+        <div class="cc-row"><strong>联系电话：</strong>[请填写电话]</div>
+        <div class="cc-row"><strong>电子邮箱：</strong>[请填写邮箱]</div>
+        <div class="cc-row"><strong>项目地址：</strong>[请填写城市/地址]</div>
+      </div>
+      <p class="cta-final-slogan">让每一次维权，有据可依。</p>
+    </div>
+    <div class="cta-copyright">&copy; 2026 劳动智援 · 机密文件</div>
+  </div>
+
+</div>
+
+<!-- Navigation -->
+<button class="nav-arrow left" onclick="prevSlide()" title="上一页">◂</button>
+<button class="nav-arrow right" onclick="nextSlide()" title="下一页">▸</button>
+<div class="nav-controls" id="navDots"></div>
+<div class="page-num"><span id="currentPage">1</span> / 12</div>
+
+<script>
+let currentSlide = 0;
+const totalSlides = 12;
+const slides = document.querySelectorAll('.slide');
+
+function updateSlide() {
+  slides.forEach((s, i) => {
+    s.classList.toggle('active', i === currentSlide);
+  });
+  document.getElementById('currentPage').textContent = currentSlide + 1;
+  const dots = document.querySelectorAll('.nav-dot');
+  dots.forEach((d, i) => d.classList.toggle('active', i === currentSlide));
+}
+
+function nextSlide() {
+  currentSlide = (currentSlide + 1) % totalSlides;
+  updateSlide();
+}
+
+function prevSlide() {
+  currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+  updateSlide();
+}
+
+// Create nav dots
+const navDots = document.getElementById('navDots');
+for (let i = 0; i < totalSlides; i++) {
+  const dot = document.createElement('div');
+  dot.className = 'nav-dot' + (i === 0 ? ' active' : '');
+  dot.onclick = () => { currentSlide = i; updateSlide(); };
+  dot.title = '第' + (i+1) + '页';
+  navDots.appendChild(dot);
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+    e.preventDefault(); nextSlide();
+  } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+    e.preventDefault(); prevSlide();
+  } else if (e.key === 'Home') {
+    currentSlide = 0; updateSlide();
+  } else if (e.key === 'End') {
+    currentSlide = totalSlides - 1; updateSlide();
+  }
+});
+
+// Touch support
+let touchStartX = 0, touchStartY = 0;
+document.addEventListener('touchstart', (e) => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+});
+document.addEventListener('touchend', (e) => {
+  const dx = e.changedTouches[0].clientX - touchStartX;
+  const dy = e.changedTouches[0].clientY - touchStartY;
+  if (Math.abs(dx) > Math.abs(dy) && Math.abs(dx) > 50) {
+    dx > 0 ? prevSlide() : nextSlide();
+  }
+});
+</script>
+
+</body>
+</html>
